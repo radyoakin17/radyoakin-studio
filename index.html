@@ -8,17 +8,18 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; scroll-behavior: smooth; }
         body {
             background: #07070b;
-            background-image: radial-gradient(circle at 20% 20%, rgba(123, 44, 191, 0.18) 0%, transparent 45%),
-                              radial-gradient(circle at 80% 80%, rgba(255, 42, 95, 0.15) 0%, transparent 45%);
+            background-image: radial-gradient(circle at 20% 15%, rgba(123, 44, 191, 0.2) 0%, transparent 45%),
+                              radial-gradient(circle at 80% 75%, rgba(255, 42, 95, 0.16) 0%, transparent 45%);
             color: #ffffff;
             min-height: 100vh;
             line-height: 1.6;
+            padding-bottom: 75px; /* Alt sabit çubuk için boşluk */
         }
         nav {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(7, 7, 11, 0.85);
+            background: rgba(7, 7, 11, 0.88);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             padding: 15px 5%;
@@ -35,7 +36,7 @@
         .hero {
             max-width: 960px;
             margin: 0 auto;
-            padding: 70px 20px 50px;
+            padding: 65px 20px 45px;
             text-align: center;
         }
         .badge {
@@ -46,11 +47,11 @@
             font-size: 0.82rem;
             font-weight: 700;
             letter-spacing: 1.5px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             text-transform: uppercase;
         }
         h1 { font-size: 3rem; font-weight: 800; margin-bottom: 14px; letter-spacing: -1px; }
-        .hero p { color: #a8a8be; font-size: 1.15rem; max-width: 650px; margin: 0 auto 28px; }
+        .hero p { color: #a8a8be; font-size: 1.12rem; max-width: 650px; margin: 0 auto 26px; }
 
         .equalizer {
             display: flex;
@@ -58,7 +59,7 @@
             align-items: flex-end;
             gap: 5px;
             height: 36px;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
         }
         .bar {
             width: 5px;
@@ -78,27 +79,30 @@
             50% { transform: scaleY(1); }
         }
 
-        .cta-group { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+        .cta-group { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
         .btn {
             text-decoration: none;
             color: #fff;
-            padding: 14px 28px;
+            padding: 13px 26px;
             border-radius: 12px;
             font-weight: 600;
             transition: all 0.25s;
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            cursor: pointer;
+            border: none;
         }
         .btn-primary { background: #ff0033; box-shadow: 0 6px 25px rgba(255, 0, 51, 0.35); }
         .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255, 0, 51, 0.5); }
         .btn-secondary { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); }
         .btn-secondary:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
 
-        section { max-width: 960px; margin: 0 auto; padding: 50px 20px; }
-        .section-title { font-size: 1.8rem; margin-bottom: 10px; text-align: center; }
-        .section-desc { color: #9898b0; text-align: center; margin-bottom: 30px; }
+        section { max-width: 960px; margin: 0 auto; padding: 45px 20px; }
+        .section-title { font-size: 1.8rem; margin-bottom: 8px; text-align: center; }
+        .section-desc { color: #9898b0; text-align: center; margin-bottom: 28px; }
 
+        /* Video Player & Çoklu Seçici */
         .player-wrapper {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.09);
@@ -113,12 +117,48 @@
             border-radius: 12px;
             overflow: hidden;
             background: #000;
+            margin-bottom: 18px;
         }
         .video-container iframe {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%; border: 0;
         }
+        .track-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+        .track-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e0e0f0;
+            padding: 12px 15px;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .track-btn:hover { background: rgba(255, 42, 95, 0.18); border-color: #ff2a5f; }
+        .track-btn.active { background: linear-gradient(90deg, rgba(255,42,95,0.3), rgba(123,44,191,0.3)); border-color: #ff2a5f; color: #fff; }
 
+        /* Ritim Oyunu Özel Alanı */
+        .game-banner {
+            background: linear-gradient(135deg, rgba(123, 44, 191, 0.22), rgba(255, 42, 95, 0.18));
+            border: 1px solid rgba(255, 42, 95, 0.35);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .game-banner h3 { font-size: 1.6rem; margin-bottom: 10px; }
+        .game-banner p { color: #d0d0e5; max-width: 600px; margin: 0 auto 22px; }
+
+        /* Özellik Kartları */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -135,17 +175,47 @@
         .card h3 { font-size: 1.2rem; margin-bottom: 10px; color: #ff4d79; }
         .card p { color: #a5a5bc; font-size: 0.95rem; }
 
+        /* Alt Sabit Stüdyo Çubuğu */
+        .sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(12, 12, 18, 0.95);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 42, 95, 0.3);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 99;
+        }
+        .live-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #ff2a5f;
+            border-radius: 50%;
+            margin-right: 8px;
+            box-shadow: 0 0 10px #ff2a5f;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .now-playing { font-size: 0.9rem; font-weight: 600; color: #fff; }
+        .now-playing span { color: #ff4d79; }
+
         footer {
             text-align: center;
-            padding: 40px 20px;
+            padding: 35px 20px;
             border-top: 1px solid rgba(255, 255, 255, 0.07);
             color: #6c6c80;
             font-size: 0.9rem;
-            margin-top: 40px;
+            margin-top: 30px;
         }
         @media (max-width: 600px) {
             h1 { font-size: 2.1rem; }
             .nav-links { display: none; }
+            .sticky-bar { flex-direction: column; gap: 6px; text-align: center; padding: 10px; }
         }
     </style>
 </head>
@@ -154,8 +224,9 @@
     <nav>
         <a href="#" class="logo">RADYO AKIN <span>STUDIO</span></a>
         <div class="nav-links">
-            <a href="#vitrin">Son Çalışma</a>
-            <a href="#studyo">Stüdyo &amp; Projeler</a>
+            <a href="#vitrin">Remiks Vitrini</a>
+            <a href="#oyun">Ritim Oyunu</a>
+            <a href="#studyo">Stüdyo</a>
             <a href="#iletisim">İletişim</a>
         </div>
     </nav>
@@ -171,57 +242,15 @@
         </div>
 
         <div class="cta-group">
-            <a href="#vitrin" class="btn btn-primary">▶ Siteden Dinle &amp; İzle</a>
-            <a id="kanalBtn" href="#" target="_blank" class="btn btn-secondary">YouTube Kanalına Git ↗</a>
+            <a href="#vitrin" class="btn btn-primary">▶ Remiksleri Dinle</a>
+            <a href="#oyun" class="btn btn-secondary">🎮 Ritim Oyununu Oyna</a>
+            <a id="kanalBtn" href="#" target="_blank" class="btn btn-secondary">YouTube Kanalı ↗</a>
         </div>
     </div>
 
     <section id="vitrin">
-        <h2 class="section-title">Son Çalışma: Ferdi Tayfur - Ana Kaman Ishtagt</h2>
-        <p class="section-desc">Arabic Disco Bootleg | Prod. Radyo Akın — Siteden ayrılmadan doğrudan dinleyin.</p>
+        <h2 class="section-title">Remiks &amp; Prodüksiyon Vitrini</h2>
+        <p class="section-desc">Aşağıdaki parçalardan birini seçerek siteden ayrılmadan doğrudan oynatın.</p>
         <div class="player-wrapper">
             <div class="video-container">
-                <iframe id="videoKutusu" title="Ferdi Tayfur - Ana Kaman Ishtagt" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-        </div>
-    </section>
 
-    <section id="studyo">
-        <h2 class="section-title">Stüdyo &amp; Projeler</h2>
-        <p class="section-desc">Prod. Radyo Akın imzasıyla hazırlanan ses mühendisliği ve dijital üretim alanları.</p>
-        <div class="grid">
-            <div class="card">
-                <h3>🎵 Bootleg &amp; Darbuka Remiks</h3>
-                <p>Klasik ve modern eserlerin yüksek enerjili darbuka, tef ve bas altyapılarıyla yeniden yorumlanmış özgün versiyonları.</p>
-            </div>
-            <div class="card">
-                <h3>🎛️ Ses Ayrıştırma &amp; Mastering</h3>
-                <p>Hem kulaklıklarda hem de telefon ve araç hoparlörlerinde net, dengeli ve vurucu ses veren özel miksaj çalışmaları.</p>
-            </div>
-            <div class="card">
-                <h3>🎮 Ritim &amp; Web Projeleri</h3>
-                <p>Müzik ve ritim deneyimini tarayıcı tabanlı interaktif uygulamalarla birleştiren açık dijital projeler.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="iletisim" style="text-align: center;">
-        <h2 class="section-title">İletişim &amp; İş Birliği</h2>
-        <p class="section-desc">Projeler, remiks talepleri veya iletişim için doğrudan kurumsal adresimizden ulaşabilirsiniz.</p>
-        <a href="mailto:iletisim@radyoakin.studio" class="btn btn-secondary">✉ iletisim@radyoakin.studio</a>
-    </section>
-
-    <footer>
-        © 2026 Radyo Akın Studio — Tüm Hakları Saklıdır. | Prod. Radyo Akın
-    </footer>
-
-    <script>
-        var p1 = "https://www.";
-        var p2 = "youtube";
-        var p3 = ".com/";
-        document.getElementById("kanalBtn").href = p1 + p2 + p3 + "@radyoakin";
-        document.getElementById("videoKutusu").src = p1 + p2 + p3 + "embed/" + "qKsyYmG8174";
-    </script>
-
-</body>
-</html>
