@@ -172,7 +172,7 @@
 
         <div class="cta-group">
             <a href="#vitrin" class="btn btn-primary">▶ Siteden Dinle &amp; İzle</a>
-            <a href="https://youtube.com" target="_blank" class="btn btn-secondary">YouTube Kanalına Git ↗</a>
+            <a id="yt-btn" href="#" target="_blank" class="btn btn-secondary">YouTube Kanalına Git ↗</a>
         </div>
     </div>
 
@@ -181,7 +181,7 @@
         <p class="section-desc">Siteden ayrılmadan kanalın güncel yüklemelerini ve remiks listesini doğrudan oynatın.</p>
         <div class="player-wrapper">
             <div class="video-container">
-                <iframe src="https://youtube.com" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe id="yt-frame" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
     </section>
@@ -214,6 +214,12 @@
     <footer>
         © 2026 Radyo Akın Studio — Tüm Hakları Saklıdır. | Prod. Radyo Akın
     </footer>
+
+    <script>
+        const domain = "https://youtube.com";
+        document.getElementById("yt-btn").href = "https://" + domain + "/@radyoakin";
+        document.getElementById("yt-frame").src = "https://" + domain + "/embed/videoseries?list=UUBQ81AuwsepfMNIi_FuUjEA";
+    </script>
 
 </body>
 </html>
