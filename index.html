@@ -42,12 +42,21 @@ section{max-width:960px;margin:0 auto;padding:40px 20px}
 .pad{background:#141420;border:2px solid rgba(255,255,255,.12);border-radius:14px;padding:22px 12px;text-align:center;font-weight:700;cursor:pointer;user-select:none;transition:.1s}
 .pad span{display:block;font-size:.75rem;color:#ff4d79;margin-top:4px}.pad:active,.pad.hit{transform:scale(.95);border-color:#ff2a5f;background:#261224;box-shadow:0 0 15px rgba(255,42,95,.35)}
 
-/* Melodi & Enstrüman Stüdyosu Stilleri */
-.inst-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
-.ibtn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#d0d0e5;padding:9px 16px;border-radius:10px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s}
+/* Melodi, Makam & Kayıt Kontrol Stilleri */
+.ctrl-group{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.bar-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.bar-label{font-size:.8rem;color:#8c8ca6;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-right:4px}
+.ibtn,.m-btn,.rbtn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#d0d0e5;padding:8px 14px;border-radius:10px;font-size:.86rem;font-weight:600;cursor:pointer;transition:.2s}
 .ibtn.active,.ibtn:hover{background:linear-gradient(90deg,rgba(255,42,95,.3),rgba(123,44,191,.35));border-color:#ff2a5f;color:#fff}
+.m-btn.active,.m-btn:hover{background:rgba(123,44,191,.35);border-color:#9d4edd;color:#fff}
+.rbtn.rec-on{background:#ff0033;border-color:#ff4d79;color:#fff;animation:pulse 1.2s infinite}
+.rbtn.play-on{background:#00b894;border-color:#55efc4;color:#07070b}
+.rbtn:disabled{opacity:.4;cursor:not-allowed}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(255,0,51,.4)}50%{box-shadow:0 0 14px rgba(255,0,51,.85)}}
+.rec-status{text-align:center;font-size:.82rem;color:#9898b0;margin-bottom:12px;min-height:20px}
+
 .keys{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
-.key{background:linear-gradient(180deg,#1a1a28,#101018);border:1px solid rgba(255,255,255,.15);border-bottom:4px solid #7b2cbf;border-radius:12px;padding:26px 6px 14px;text-align:center;font-weight:700;cursor:pointer;user-select:none;transition:.08s}
+.key{background:linear-gradient(180deg,#1a1a28,#101018);border:1px solid rgba(255,255,255,.15);border-bottom:4px solid #7b2cbf;border-radius:12px;padding:24px 6px 14px;text-align:center;font-weight:700;cursor:pointer;user-select:none;transition:.08s}
 .key strong{display:block;font-size:1rem;color:#fff}
 .key span{display:block;font-size:.72rem;color:#9d4edd;margin-top:6px}
 .key:active,.key.hit{transform:translateY(3px);border-color:#ff2a5f;border-bottom-color:#ff2a5f;background:#2a1228;box-shadow:0 0 16px rgba(157,78,221,.45)}
@@ -122,23 +131,41 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
 
 <section id="melodi">
 <h2 class="stitle">Melodi &amp; Enstrüman Stüdyosu</h2>
-<p class="sdesc">Çalgı tonunu seçin, notalara tıklayarak veya klavyede A-S-D-F-G-H-J-K tuşlarıyla kendi melodilerinizi oluşturun!</p>
+<p class="sdesc">Çalgı ve makam seçin, kendi melodinizi kaydedip döngüde çalarken üstüne ritim tutun!</p>
 <div class="box">
-<div class="inst-bar">
-<button class="ibtn active" onclick="tonSec('string',this)">🎻 Oriental Yaylı</button>
-<button class="ibtn" onclick="tonSec('synth',this)">🎹 Neon Synth</button>
-<button class="ibtn" onclick="tonSec('baglama',this)">🎸 Elektro Bağlama</button>
-<button class="ibtn" onclick="tonSec('basslead',this)">🔊 Deep Bass Synth</button>
+<div class="ctrl-group">
+  <div class="bar-row">
+    <span class="bar-label">Çalgı:</span>
+    <button class="ibtn active" onclick="tonSec('string',this)">🎻 Oriental Yaylı</button>
+    <button class="ibtn" onclick="tonSec('synth',this)">🎹 Neon Synth</button>
+    <button class="ibtn" onclick="tonSec('baglama',this)">🎸 Elektro Bağlama</button>
+    <button class="ibtn" onclick="tonSec('basslead',this)">🔊 Deep Bass Synth</button>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">Makam:</span>
+    <button class="m-btn active" onclick="makamSec('hicaz',this)">🌙 Hicaz</button>
+    <button class="m-btn" onclick="makamSec('kurdi',this)">🥀 Kürdi</button>
+    <button class="m-btn" onclick="makamSec('nihavend',this)">✨ Nihavend</button>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">Kayıt:</span>
+    <button class="rbtn" id="recBtn" onclick="kayitToggle()">🔴 Kaydet</button>
+    <button class="rbtn" id="loopBtn" onclick="loopToggle()" disabled>🔁 Tekrar Çal (Loop)</button>
+    <button class="rbtn" id="clrBtn" onclick="kayitTemizle()" disabled>🗑️ Temizle</button>
+  </div>
 </div>
+
+<div class="rec-status" id="recStatus">Hazır — Notalara basarak çalabilir veya Kaydet'e basıp döngü oluşturabilirsiniz.</div>
+
 <div class="keys">
-<div class="key" id="k0" onclick="notaCal(220.00,this)"><strong>La</strong><span>Tuş: A</span></div>
-<div class="key" id="k1" onclick="notaCal(233.08,this)"><strong>Sib</strong><span>Tuş: S</span></div>
-<div class="key" id="k2" onclick="notaCal(277.18,this)"><strong>Do#</strong><span>Tuş: D</span></div>
-<div class="key" id="k3" onclick="notaCal(293.66,this)"><strong>Re</strong><span>Tuş: F</span></div>
-<div class="key" id="k4" onclick="notaCal(329.63,this)"><strong>Mi</strong><span>Tuş: G</span></div>
-<div class="key" id="k5" onclick="notaCal(349.23,this)"><strong>Fa</strong><span>Tuş: H</span></div>
-<div class="key" id="k6" onclick="notaCal(392.00,this)"><strong>Sol</strong><span>Tuş: J</span></div>
-<div class="key" id="k7" onclick="notaCal(440.00,this)"><strong>La+</strong><span>Tuş: K</span></div>
+  <div class="key" id="k0" onclick="tusBas(0)"><strong>La</strong><span>Tuş: A</span></div>
+  <div class="key" id="k1" onclick="tusBas(1)"><strong>Sib</strong><span>Tuş: S</span></div>
+  <div class="key" id="k2" onclick="tusBas(2)"><strong>Do#</strong><span>Tuş: D</span></div>
+  <div class="key" id="k3" onclick="tusBas(3)"><strong>Re</strong><span>Tuş: F</span></div>
+  <div class="key" id="k4" onclick="tusBas(4)"><strong>Mi</strong><span>Tuş: G</span></div>
+  <div class="key" id="k5" onclick="tusBas(5)"><strong>Fa</strong><span>Tuş: H</span></div>
+  <div class="key" id="k6" onclick="tusBas(6)"><strong>Sol</strong><span>Tuş: J</span></div>
+  <div class="key" id="k7" onclick="tusBas(7)"><strong>La+</strong><span>Tuş: K</span></div>
 </div>
 </div>
 </section>
@@ -207,79 +234,202 @@ o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.45);
 if(el){el.classList.add("hit");setTimeout(function(){el.classList.remove("hit")},120)}
 }
 
-/* Melodi & Enstrüman Ses Motoru */
+/* Makam Verileri */
+var makamlar={
+  hicaz:[
+    {ad:"La",f:220.00},{ad:"Sib",f:233.08},{ad:"Do#",f:277.18},{ad:"Re",f:293.66},
+    {ad:"Mi",f:329.63},{ad:"Fa",f:349.23},{ad:"Sol",f:392.00},{ad:"La+",f:440.00}
+  ],
+  kurdi:[
+    {ad:"La",f:220.00},{ad:"Sib",f:233.08},{ad:"Do",f:261.63},{ad:"Re",f:293.66},
+    {ad:"Mi",f:329.63},{ad:"Fa",f:349.23},{ad:"Sol",f:392.00},{ad:"La+",f:440.00}
+  ],
+  nihavend:[
+    {ad:"La",f:220.00},{ad:"Si",f:246.94},{ad:"Do",f:261.63},{ad:"Re",f:293.66},
+    {ad:"Mi",f:329.63},{ad:"Fa",f:349.23},{ad:"Sol#",f:415.30},{ad:"La+",f:440.00}
+  ]
+};
+var aktifMakam="hicaz";
 var aktifTon="string";
+
+function makamSec(m,el){
+  aktifMakam=m;
+  document.querySelectorAll(".m-btn").forEach(function(x){x.classList.remove("active")});
+  el.classList.add("active");
+  var dizi=makamlar[m];
+  for(var i=0;i<8;i++){
+    document.getElementById("k"+i).querySelector("strong").innerText=dizi[i].ad;
+  }
+}
+
 function tonSec(ton,el){
-aktifTon=ton;
-document.querySelectorAll(".ibtn").forEach(function(x){x.classList.remove("active")});
-el.classList.add("active");
+  aktifTon=ton;
+  document.querySelectorAll(".ibtn").forEach(function(x){x.classList.remove("active")});
+  el.classList.add("active");
 }
 
-function notaCal(frekans,el){
-if(ctx.state==="suspended")ctx.resume();
-var t=ctx.currentTime;
-var o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
-var sure=0.6;
+function notaCal(frekans,ton,el){
+  if(ctx.state==="suspended")ctx.resume();
+  var t=ctx.currentTime;
+  var o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+  var sure=0.6;
 
-if(aktifTon==="string"){
-  o.type="sawtooth";
-  o.frequency.setValueAtTime(frekans,t);
-  // Hafif oryantal vibrato efekti
-  var lfo=ctx.createOscillator(),lfoGain=ctx.createGain();
-  lfo.frequency.value=5.5;
-  lfoGain.gain.value=4;
-  lfo.connect(lfoGain);
-  lfoGain.connect(o.frequency);
-  lfo.start(t);
-  lfo.stop(t+0.8);
-  f.type="lowpass";
-  f.frequency.setValueAtTime(1800,t);
-  g.gain.setValueAtTime(0.01,t);
-  g.gain.linearRampToValueAtTime(0.35,t+0.08);
-  g.gain.exponentialRampToValueAtTime(0.001,t+0.8);
-  sure=0.8;
-}else if(aktifTon==="synth"){
-  o.type="square";
-  o.frequency.setValueAtTime(frekans,t);
-  f.type="lowpass";
-  f.frequency.setValueAtTime(2600,t);
-  f.frequency.exponentialRampToValueAtTime(700,t+0.45);
-  g.gain.setValueAtTime(0.28,t);
-  g.gain.exponentialRampToValueAtTime(0.001,t+0.5);
-  sure=0.5;
-}else if(aktifTon==="baglama"){
-  o.type="sawtooth";
-  o.frequency.setValueAtTime(frekans*2,t);
-  f.type="bandpass";
-  f.frequency.setValueAtTime(1400,t);
-  f.Q.value=2.5;
-  g.gain.setValueAtTime(0.55,t);
-  g.gain.exponentialRampToValueAtTime(0.001,t+0.35);
-  sure=0.35;
-}else{
-  o.type="triangle";
-  o.frequency.setValueAtTime(frekans/2,t);
-  f.type="lowpass";
-  f.frequency.setValueAtTime(600,t);
-  g.gain.setValueAtTime(0.75,t);
-  g.gain.exponentialRampToValueAtTime(0.001,t+0.65);
-  sure=0.65;
+  if(ton==="string"){
+    o.type="sawtooth";
+    o.frequency.setValueAtTime(frekans,t);
+    var lfo=ctx.createOscillator(),lfoGain=ctx.createGain();
+    lfo.frequency.value=5.5;
+    lfoGain.gain.value=4;
+    lfo.connect(lfoGain);
+    lfoGain.connect(o.frequency);
+    lfo.start(t);
+    lfo.stop(t+0.8);
+    f.type="lowpass";
+    f.frequency.setValueAtTime(1800,t);
+    g.gain.setValueAtTime(0.01,t);
+    g.gain.linearRampToValueAtTime(0.35,t+0.08);
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.8);
+    sure=0.8;
+  }else if(ton==="synth"){
+    o.type="square";
+    o.frequency.setValueAtTime(frekans,t);
+    f.type="lowpass";
+    f.frequency.setValueAtTime(2600,t);
+    f.frequency.exponentialRampToValueAtTime(700,t+0.45);
+    g.gain.setValueAtTime(0.28,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.5);
+    sure=0.5;
+  }else if(ton==="baglama"){
+    o.type="sawtooth";
+    o.frequency.setValueAtTime(frekans*2,t);
+    f.type="bandpass";
+    f.frequency.setValueAtTime(1400,t);
+    f.Q.value=2.5;
+    g.gain.setValueAtTime(0.55,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.35);
+    sure=0.35;
+  }else{
+    o.type="triangle";
+    o.frequency.setValueAtTime(frekans/2,t);
+    f.type="lowpass";
+    f.frequency.setValueAtTime(600,t);
+    g.gain.setValueAtTime(0.75,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.65);
+    sure=0.65;
+  }
+
+  o.connect(f);
+  f.connect(g);
+  g.connect(ctx.destination);
+  o.start(t);
+  o.stop(t+sure);
+
+  if(el){el.classList.add("hit");setTimeout(function(){el.classList.remove("hit")},140)}
 }
 
-o.connect(f);
-f.connect(g);
-g.connect(ctx.destination);
-o.start(t);
-o.stop(t+sure);
+/* Kayıt & Loop Motoru */
+var kayitAktif=false;
+var loopAktif=false;
+var kayitBaslangic=0;
+var kayitData=[];
+var loopTimers=[];
+var loopInterval=null;
 
-if(el){el.classList.add("hit");setTimeout(function(){el.classList.remove("hit")},140)}
+function tusBas(idx){
+  var nota=makamlar[aktifMakam][idx];
+  var el=document.getElementById("k"+idx);
+  notaCal(nota.f,aktifTon,el);
+  if(kayitAktif){
+    if(kayitData.length===0)kayitBaslangic=Date.now();
+    kayitData.push({
+      zaman:Date.now()-kayitBaslangic,
+      f:nota.f,
+      ton:aktifTon,
+      idx:idx
+    });
+    document.getElementById("recStatus").innerText="🔴 Kaydediliyor... ("+kayitData.length+" nota kaydedildi)";
+  }
+}
+
+function kayitToggle(){
+  var recBtn=document.getElementById("recBtn");
+  var loopBtn=document.getElementById("loopBtn");
+  var clrBtn=document.getElementById("clrBtn");
+  var status=document.getElementById("recStatus");
+
+  if(!kayitAktif){
+    if(loopAktif)loopToggle();
+    kayitData=[];
+    kayitAktif=true;
+    recBtn.classList.add("rec-on");
+    recBtn.innerText="⏹ Kaydı Bitir";
+    loopBtn.disabled=true;
+    clrBtn.disabled=true;
+    status.innerText="🔴 Kayıt başladı! İlk notaya bastığınızda zamanlayıcı başlayacak...";
+  }else{
+    kayitAktif=false;
+    recBtn.classList.remove("rec-on");
+    recBtn.innerText="🔴 Kaydet";
+    if(kayitData.length>0){
+      loopBtn.disabled=false;
+      clrBtn.disabled=false;
+      status.innerText="✅ "+kayitData.length+" notalık melodi kaydedildi. 'Tekrar Çal' ile döngüye alabilirsiniz!";
+    }else{
+      status.innerText="⚠️ Hiç nota çalınmadı. Tekrar deneyin.";
+    }
+  }
+}
+
+function loopCalistir(){
+  if(kayitData.length===0)return;
+  var toplamSure=kayitData[kayitData.length-1].zaman+550;
+  function tur(){
+    kayitData.forEach(function(item){
+      var tm=setTimeout(function(){
+        if(!loopAktif)return;
+        notaCal(item.f,item.ton,document.getElementById("k"+item.idx));
+      },item.zaman);
+      loopTimers.push(tm);
+    });
+  }
+  tur();
+  loopInterval=setInterval(tur,toplamSure);
+}
+
+function loopDurdur(){
+  loopTimers.forEach(function(tm){clearTimeout(tm)});
+  loopTimers=[];
+  if(loopInterval){clearInterval(loopInterval);loopInterval=null;}
+}
+
+function loopToggle(){
+  var loopBtn=document.getElementById("loopBtn");
+  var status=document.getElementById("recStatus");
+  if(!loopAktif){
+    loopAktif=true;
+    loopBtn.classList.add("play-on");
+    loopBtn.innerText="⏸ Döngüyü Durdur";
+    status.innerText="🔁 Melodi döngüde çalıyor! Ritim Pad'den (1-2-3-4) eşlik edebilirsiniz.";
+    loopCalistir();
+  }else{
+    loopAktif=false;
+    loopBtn.classList.remove("play-on");
+    loopBtn.innerText="🔁 Tekrar Çal (Loop)";
+    status.innerText="⏸ Döngü durduruldu.";
+    loopDurdur();
+  }
+}
+
+function kayitTemizle(){
+  if(loopAktif)loopToggle();
+  kayitData=[];
+  document.getElementById("loopBtn").disabled=true;
+  document.getElementById("clrBtn").disabled=true;
+  document.getElementById("recStatus").innerText="🗑️ Kayıt temizlendi. Yeni melodi kaydedebilirsiniz.";
 }
 
 /* Klavye Kontrolleri (1-4 Ritim, A-K Melodi) */
-var notaMap={
-  "a":[220.00,"k0"],"s":[233.08,"k1"],"d":[277.18,"k2"],"f":[293.66,"k3"],
-  "g":[329.63,"k4"],"h":[349.23,"k5"],"j":[392.00,"k6"],"k":[440.00,"k7"]
-};
+var tusMap={"a":0,"s":1,"d":2,"f":3,"g":4,"h":5,"j":6,"k":7};
 
 document.addEventListener("keydown",function(e){
 if(e.repeat)return;
@@ -288,7 +438,7 @@ if(k==="1")cal("dum",document.getElementById("p1"));
 else if(k==="2")cal("tek",document.getElementById("p2"));
 else if(k==="3")cal("tef",document.getElementById("p3"));
 else if(k==="4")cal("bass",document.getElementById("p4"));
-else if(notaMap[k])notaCal(notaMap[k][0],document.getElementById(notaMap[k][1]));
+else if(tusMap.hasOwnProperty(k))tusBas(tusMap[k]);
 });
 </script>
 </body>
