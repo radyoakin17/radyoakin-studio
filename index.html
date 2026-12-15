@@ -6,6 +6,9 @@
 <title>Radyo Akın Studio | Prod. Radyo Akın</title>
 <meta name="description" content="Prod. Radyo Akın - Özgün bootleg remiksler, yüksek enerjili darbuka & bas düzenlemeleri ve dijital müzik prodüksiyon çalışmaları.">
 <meta name="theme-color" content="#07070b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.json">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://radyoakin.studio/">
@@ -37,15 +40,33 @@ section{max-width:960px;margin:0 auto;padding:40px 20px}
 .tlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .tbtn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#e0e0f0;padding:12px;border-radius:10px;text-align:left;font-weight:600;cursor:pointer}
 .tbtn.active,.tbtn:hover{background:rgba(255,42,95,.25);border-color:#ff2a5f;color:#fff}
+
+/* Haftanın En İyi Remiksi Anketi */
+.poll-box{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.poll-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.poll-head h3{font-size:1.05rem;color:#ff85a2}
+.poll-total{font-size:.82rem;color:#8c8ca6}
+.poll-list{display:flex;flex-direction:column;gap:9px}
+.poll-item{position:relative;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.11);border-radius:11px;padding:11px 14px;cursor:pointer;overflow:hidden;display:flex;justify-content:space-between;align-items:center;transition:.2s;text-align:left;color:#fff;width:100%}
+.poll-item:hover{border-color:#ff2a5f}
+.poll-item.voted{border-color:#00b894}
+.poll-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(255,42,95,.28),rgba(123,44,191,.32));z-index:0;transition:width .45s ease;width:0%}
+.poll-label{position:relative;z-index:1;font-weight:600;font-size:.9rem}
+.poll-pct{position:relative;z-index:1;font-weight:700;font-size:.86rem;color:#ff85a2}
+
+/* Ritim Pad & Beat Döngüsü */
 .pads{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
 .pad{background:#141420;border:2px solid rgba(255,255,255,.12);border-radius:14px;padding:22px 12px;text-align:center;font-weight:700;cursor:pointer;user-select:none;transition:.1s}
 .pad span{display:block;font-size:.75rem;color:#ff4d79;margin-top:4px}.pad:active,.pad.hit{transform:scale(.95);border-color:#ff2a5f;background:#261224;box-shadow:0 0 15px rgba(255,42,95,.35)}
+.beat-bar{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.bpm-wrap{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:6px 12px;border-radius:10px;font-size:.84rem;color:#d0d0e5}
+.bpm-wrap input[type="range"]{width:95px;accent-color:#ff2a5f;cursor:pointer}
 
 .ctrl-group{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
 .bar-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .bar-label{font-size:.8rem;color:#8c8ca6;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-right:4px}
-.ibtn,.m-btn,.rbtn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#d0d0e5;padding:8px 14px;border-radius:10px;font-size:.86rem;font-weight:600;cursor:pointer;transition:.2s}
-.ibtn.active,.ibtn:hover{background:linear-gradient(90deg,rgba(255,42,95,.3),rgba(123,44,191,.35));border-color:#ff2a5f;color:#fff}
+.ibtn,.m-btn,.rbtn,.bbtn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#d0d0e5;padding:8px 14px;border-radius:10px;font-size:.86rem;font-weight:600;cursor:pointer;transition:.2s}
+.ibtn.active,.ibtn:hover,.bbtn.active,.bbtn:hover{background:linear-gradient(90deg,rgba(255,42,95,.3),rgba(123,44,191,.35));border-color:#ff2a5f;color:#fff}
 .m-btn.active,.m-btn:hover{background:rgba(123,44,191,.35);border-color:#9d4edd;color:#fff}
 .rbtn.rec-on{background:#ff0033;border-color:#ff4d79;color:#fff;animation:pulse 1.2s infinite}
 .rbtn.play-on{background:#00b894;border-color:#55efc4;color:#07070b}
@@ -176,18 +197,55 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
 <button class="tbtn" onclick="sec('qKsyYmG8174','Özel Darbuka &amp; Bas Mix #2',this)">🎵 2. Özel Darbuka &amp; Bas Mix #2</button>
 <button class="tbtn" onclick="sec('qKsyYmG8174','Arabic Disco Bootleg #3',this)">🔥 3. Arabic Disco Bootleg #3</button>
 </div>
+
+<!-- Haftanın En İyi Remiksi Oylaması -->
+<div class="poll-box">
+  <div class="poll-head">
+    <h3>🏆 Haftanın En İyi Remiksi Hangisi?</h3>
+    <span class="poll-total" id="pollTotal">Toplam 0 oy</span>
+  </div>
+  <div class="poll-list">
+    <button class="poll-item" id="poll-btn-0" onclick="oyVer(0)">
+      <div class="poll-fill" id="poll-fill-0"></div>
+      <span class="poll-label">1. Ferdi Tayfur - Ana Kaman Ishtagt</span>
+      <span class="poll-pct" id="poll-pct-0">%0 (0)</span>
+    </button>
+    <button class="poll-item" id="poll-btn-1" onclick="oyVer(1)">
+      <div class="poll-fill" id="poll-fill-1"></div>
+      <span class="poll-label">2. Özel Darbuka &amp; Bas Mix #2</span>
+      <span class="poll-pct" id="poll-pct-1">%0 (0)</span>
+    </button>
+    <button class="poll-item" id="poll-btn-2" onclick="oyVer(2)">
+      <div class="poll-fill" id="poll-fill-2"></div>
+      <span class="poll-label">3. Arabic Disco Bootleg #3</span>
+      <span class="poll-pct" id="poll-pct-2">%0 (0)</span>
+    </button>
+  </div>
+</div>
 </div>
 </section>
 
 <section id="pad">
 <h2 class="stitle">İnteraktif Stüdyo Ritim Pad'i</h2>
-<p class="sdesc">Tıklayarak veya klavyeden 1-2-3-4 tuşlarına basarak ritim çalın!</p>
+<p class="sdesc">Tıklayarak veya 1-2-3-4 tuşlarıyla çalın ya da alttan otomatik darbuka/disko ritmi başlatın!</p>
 <div class="box">
 <div class="pads">
 <div class="pad" id="p1" onclick="cal('dum',this)">🥁 DÜM (Bas)<span>Tuş: 1</span></div>
 <div class="pad" id="p2" onclick="cal('tek',this)">⚡ TEK (Darbuka)<span>Tuş: 2</span></div>
 <div class="pad" id="p3" onclick="cal('tef',this)">✨ TEF (Zil)<span>Tuş: 3</span></div>
 <div class="pad" id="p4" onclick="cal('bass',this)">🔊 SUB BASS<span>Tuş: 4</span></div>
+</div>
+
+<!-- İnteraktif Beat & Metronom Döngüsü -->
+<div class="beat-bar">
+  <span class="bar-label">🎛️ Oto Ritim:</span>
+  <button class="bbtn" id="beat-vahde" onclick="beatToggle('vahde',this)">🥁 Darbuka Vahde</button>
+  <button class="bbtn" id="beat-club" onclick="beatToggle('club',this)">🔥 Club / Slap House</button>
+  <button class="bbtn" id="beat-roman" onclick="beatToggle('roman',this)">⚡ Roman / 9-8</button>
+  <div class="bpm-wrap">
+    <span>Hız: <strong id="bpmVal" style="color:#ff4d79">115</strong> BPM</span>
+    <input type="range" id="bpmSlider" min="85" max="145" value="115" oninput="bpmDegistir(this.value)">
+  </div>
 </div>
 </div>
 </section>
@@ -239,7 +297,7 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
 <p class="sdesc">Yayındaki diğer dinleyicilerle anlık sohbet edin ve ekrana canlı tepki gönderin!</p>
 <div class="box">
   <div class="live-top">
-    <span class="live-badge"><span class="live-dot"></span>CANLI STÜDYO ODASI</span>
+    <span class="live-badge"><span class="live-dot"></span>Şu an stüdyoda <strong id="onlineCount" style="margin:0 4px">1</strong> kişi aktif</span>
     <div class="react-bar">
       <button class="r-emoji" onclick="tepkiGonder('fire')">🔥 <span id="cnt-fire">0</span></button>
       <button class="r-emoji" onclick="tepkiGonder('drum')">🥁 <span id="cnt-drum">0</span></button>
@@ -315,7 +373,7 @@ iletisim@radyoakin.studio
 <script>
 const AI_WORKER_URL = "https://radyoakin-ai.ejderejder1984.workers.dev";
 const FIREBASE_DB_URL = "https://radyoakin-sohbet-default-rtdb.europe-west1.firebasedatabase.app";
-const ADMIN_PASS = "akin2026"; // Yönetici mesaj silme şifren
+const ADMIN_PASS = "akin2026";
 
 var a="https://www.",b="youtube",c=".com/";
 var ytUrl=a+b+c+"@radyoakin";
@@ -326,7 +384,6 @@ document.getElementById("vBox").src=a+b+c+"embed/qKsyYmG8174";
 var mBtn=document.getElementById("mBtn"),nLinks=document.getElementById("nLinks");
 mBtn.addEventListener("click",function(){nLinks.classList.toggle("open")});
 
-// Adres çubuğuna #pad gibi uzantı eklemeden yumuşak kaydırma
 document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
   anchor.addEventListener("click",function(e){
     var targetId=this.getAttribute("href");
@@ -364,6 +421,66 @@ o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.45);
 if(el){el.classList.add("hit");setTimeout(function(){el.classList.remove("hit")},120)}
 }
 
+/* ==========================================
+   İNTERAKTİF BEAT & METRONOM DÖNGÜSÜ
+   ========================================== */
+var aktifBeat = null;
+var beatTimer = null;
+var beatStep = 0;
+var currentBpm = 115;
+
+var beatPatterns = {
+  vahde: [
+    ["dum","bass"], ["tef"], ["tek"], ["tef"],
+    ["dum"], ["tef"], ["tek"], ["tek"]
+  ],
+  club: [
+    ["bass","dum"], [], ["tef"], [],
+    ["bass","tek"], [], ["tef"], ["tef"]
+  ],
+  roman: [
+    ["dum","bass"], ["tef"], ["tek"], ["tef"],
+    ["dum"], ["tef"], ["tek"], ["dum"], ["tek"]
+  ]
+};
+
+function beatCalistir(){
+  if(beatTimer) clearInterval(beatTimer);
+  if(!aktifBeat) return;
+  var adimSuresi = (60 / currentBpm / 2) * 1000;
+  beatTimer = setInterval(function(){
+    var kalip = beatPatterns[aktifBeat];
+    var sesler = kalip[beatStep % kalip.length];
+    sesler.forEach(function(s){
+      var padMap = {dum:"p1", tek:"p2", tef:"p3", bass:"p4"};
+      cal(s, document.getElementById(padMap[s]));
+    });
+    beatStep++;
+  }, adimSuresi);
+}
+
+function beatToggle(tip, el){
+  document.querySelectorAll(".bbtn").forEach(function(b){b.classList.remove("active")});
+  if(aktifBeat === tip){
+    aktifBeat = null;
+    if(beatTimer) clearInterval(beatTimer);
+    return;
+  }
+  aktifBeat = tip;
+  beatStep = 0;
+  el.classList.add("active");
+  beatCalistir();
+}
+
+function bpmDegistir(val){
+  currentBpm = parseInt(val, 10);
+  document.getElementById("bpmVal").innerText = currentBpm;
+  if(aktifBeat) beatCalistir();
+}
+
+/* ==========================================
+   MELODİ STÜDYOSU
+   ========================================== */
 var makamlar={
   hicaz:[
     {ad:"La",f:220.00},{ad:"Sib",f:233.08},{ad:"Do#",f:277.18},{ad:"Re",f:293.66},
@@ -570,6 +687,70 @@ else if(tusMap.hasOwnProperty(k))tusBas(tusMap[k]);
 });
 
 /* ==========================================
+   HAFTANIN EN İYİ REMİKSİ OYLAMASI
+   ========================================== */
+var secilenOy = localStorage.getItem("ra_voted_track");
+
+function anketGuncelleUI(pollData){
+  var oylar = [
+    (pollData && pollData.t0) || 0,
+    (pollData && pollData.t1) || 0,
+    (pollData && pollData.t2) || 0
+  ];
+  var toplam = oylar[0] + oylar[1] + oylar[2];
+  document.getElementById("pollTotal").innerText = "Toplam " + toplam + " oy";
+
+  for(var i=0;i<3;i++){
+    var yuzde = toplam > 0 ? Math.round((oylar[i] / toplam) * 100) : 0;
+    document.getElementById("poll-fill-"+i).style.width = yuzde + "%";
+    document.getElementById("poll-pct-"+i).innerText = "%" + yuzde + " (" + oylar[i] + ")";
+    var btn = document.getElementById("poll-btn-"+i);
+    if(secilenOy === String(i)) btn.classList.add("voted");
+    else btn.classList.remove("voted");
+  }
+}
+
+async function oyVer(idx){
+  if(secilenOy !== null){
+    alert("Bu hafta zaten oy kullandınız! Teşekkürler 🎵");
+    return;
+  }
+  secilenOy = String(idx);
+  localStorage.setItem("ra_voted_track", secilenOy);
+  try{
+    var res = await fetch(FIREBASE_DB_URL + "/polls/t" + idx + ".json");
+    var mevcut = (await res.json()) || 0;
+    await fetch(FIREBASE_DB_URL + "/polls/t" + idx + ".json", {
+      method:"PUT",
+      body:JSON.stringify(mevcut + 1)
+    });
+    canliVerileriCek();
+  }catch(e){}
+}
+
+/* ==========================================
+   CANLI ONLINE DİNLEYİCİ SAYACI (PRESENCE)
+   ========================================== */
+var sessionId = sessionStorage.getItem("ra_sid");
+if(!sessionId){
+  sessionId = "u_" + Math.random().toString(36).slice(2,10) + "_" + Date.now();
+  sessionStorage.setItem("ra_sid", sessionId);
+}
+
+async function onlineBildir(){
+  try{
+    await fetch(FIREBASE_DB_URL + "/online/" + sessionId + ".json", {
+      method:"PUT",
+      body:JSON.stringify(Date.now())
+    });
+  }catch(e){}
+}
+
+window.addEventListener("beforeunload", function(){
+  navigator.sendBeacon && fetch(FIREBASE_DB_URL + "/online/" + sessionId + ".json", {method:"DELETE", keepalive:true});
+});
+
+/* ==========================================
    CANLI SOHBET & TEPKİ SİSTEMİ (FIREBASE)
    ========================================== */
 var isAdmin = false;
@@ -578,7 +759,6 @@ var sonMesajKeys = "";
 var bilinenTepkiler = {fire:null, drum:null, heart:null};
 var yasakliKelimeler = ["amk","aq","orospu","piç","sik","yarrak","göt","kahpe","ibne","şerefsiz"];
 
-// Kayıtlı nick varsa getir
 var savedNick = localStorage.getItem("ra_nick");
 if(savedNick) document.getElementById("liveNick").value = savedNick;
 
@@ -680,7 +860,7 @@ async function canliMesajGonder(){
       status.innerText = "✅ Mesaj gönderildi.";
       canliVerileriCek();
     }else{
-      status.innerText = "⚠️ Firebase Rules izni henüz yayınlanmamış olabilir.";
+      status.innerText = "⚠️ Firebase Kurallar (Rules) iznini kontrol edin.";
     }
   }catch(e){
     status.innerText = "⚠️ Bağlantı hatası oluştu.";
@@ -698,7 +878,7 @@ async function mesajSil(id){
 
 async function canliVerileriCek(){
   try{
-    // Mesajları çek (son 40 mesaj)
+    // 1. Mesajları çek
     var mRes = await fetch(FIREBASE_DB_URL + '/messages.json?orderBy="$key"&limitToLast=40');
     if(mRes.ok){
       var mData = await mRes.json();
@@ -757,7 +937,7 @@ async function canliVerileriCek(){
       }
     }
 
-    // Tepkileri çek ve başkası bastıysa ekranda uçur
+    // 2. Tepkileri çek
     var rRes = await fetch(FIREBASE_DB_URL + "/reactions.json");
     if(rRes.ok){
       var rData = (await rRes.json()) || {};
@@ -771,11 +951,35 @@ async function canliVerileriCek(){
         bilinenTepkiler[tip] = val;
       });
     }
+
+    // 3. Online dinleyici sayısını hesapla (son 35 sn içinde aktif olanlar)
+    var oRes = await fetch(FIREBASE_DB_URL + "/online.json");
+    if(oRes.ok){
+      var oData = (await oRes.json()) || {};
+      var simdi = Date.now();
+      var aktifSayisi = 0;
+      Object.keys(oData).forEach(function(sid){
+        if(simdi - oData[sid] < 35000){
+          aktifSayisi++;
+        }else{
+          fetch(FIREBASE_DB_URL + "/online/" + sid + ".json", {method:"DELETE"}).catch(function(){});
+        }
+      });
+      document.getElementById("onlineCount").innerText = Math.max(1, aktifSayisi);
+    }
+
+    // 4. Haftanın en iyi remiksi anketini güncelle
+    var pRes = await fetch(FIREBASE_DB_URL + "/polls.json");
+    if(pRes.ok){
+      var pData = await pRes.json();
+      anketGuncelleUI(pData);
+    }
   }catch(e){}
 }
 
-// İlk yükleme ve 2.5 saniyede bir canlı senkronizasyon
+onlineBildir();
 canliVerileriCek();
+setInterval(onlineBildir, 15000);
 setInterval(canliVerileriCek, 2500);
 
 /* ==========================================
