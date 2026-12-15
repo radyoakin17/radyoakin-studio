@@ -1,0 +1,16 @@
+{
+  "name": "Radyo Akın Studio",
+  "short_name": "Radyo Akın",
+  "description": "Prod. Radyo Akın - Bootleg Remiksler, Darbuka & Bas Stüdyosu",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07070b",
+  "theme_color": "#ff2a5f",
+  "icons": [
+    {
+      "src": "https://radyoakin.studio/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
