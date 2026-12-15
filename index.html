@@ -7,7 +7,6 @@
 <meta name="description" content="Prod. Radyo Akın - Özgün bootleg remiksler, yüksek enerjili darbuka & bas düzenlemeleri ve dijital müzik prodüksiyon çalışmaları.">
 <meta name="theme-color" content="#07070b">
 
-<!-- Sosyal Medya Paylaşım (Open Graph) Etiketleri -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://radyoakin.studio/">
 <meta property="og:title" content="Radyo Akın Studio | Prod. Radyo Akın">
@@ -42,7 +41,6 @@ section{max-width:960px;margin:0 auto;padding:40px 20px}
 .pad{background:#141420;border:2px solid rgba(255,255,255,.12);border-radius:14px;padding:22px 12px;text-align:center;font-weight:700;cursor:pointer;user-select:none;transition:.1s}
 .pad span{display:block;font-size:.75rem;color:#ff4d79;margin-top:4px}.pad:active,.pad.hit{transform:scale(.95);border-color:#ff2a5f;background:#261224;box-shadow:0 0 15px rgba(255,42,95,.35)}
 
-/* Melodi, Makam & Kayıt Kontrol Stilleri */
 .ctrl-group{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
 .bar-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .bar-label{font-size:.8rem;color:#8c8ca6;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-right:4px}
@@ -69,24 +67,25 @@ section{max-width:960px;margin:0 auto;padding:40px 20px}
 .dot{display:inline-block;width:9px;height:9px;background:#ff2a5f;border-radius:50%;margin-right:7px}
 footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
 
-/* Radyo Akın Asistanı (Sohbet Widget) Stilleri */
+/* Yapay Zeka Sohbet Kutusu */
 .chat-fab{position:fixed;bottom:56px;right:18px;z-index:120;background:linear-gradient(135deg,#ff2a5f,#7b2cbf);color:#fff;border:none;border-radius:50px;padding:12px 18px;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 8px 25px rgba(255,42,95,.4);display:flex;align-items:center;gap:8px;transition:.2s}
 .chat-fab:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(123,44,191,.55)}
-.chat-box{position:fixed;bottom:108px;right:18px;width:335px;max-width:calc(100vw - 36px);background:#0f0f17;border:1px solid rgba(255,42,95,.4);border-radius:18px;box-shadow:0 15px 40px rgba(0,0,0,.75);z-index:121;display:none;flex-direction:column;overflow:hidden}
+.chat-box{position:fixed;bottom:108px;right:18px;width:345px;max-width:calc(100vw - 36px);background:#0f0f17;border:1px solid rgba(255,42,95,.45);border-radius:18px;box-shadow:0 15px 40px rgba(0,0,0,.8);z-index:121;display:none;flex-direction:column;overflow:hidden}
 .chat-box.open{display:flex}
-.chat-head{background:linear-gradient(90deg,rgba(255,42,95,.25),rgba(123,44,191,.3));padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.1)}
+.chat-head{background:linear-gradient(90deg,rgba(255,42,95,.28),rgba(123,44,191,.35));padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.1)}
 .chat-head strong{font-size:.95rem;display:flex;align-items:center;gap:6px}
 .chat-close{background:none;border:none;color:#b8b8cc;font-size:1.2rem;cursor:pointer}
-.chat-msgs{height:240px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:.87rem}
-.msg{padding:9px 13px;border-radius:12px;max-width:85%;line-height:1.45}
+.chat-msgs{height:260px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:.87rem}
+.msg{padding:9px 13px;border-radius:12px;max-width:85%;line-height:1.45;word-wrap:break-word}
 .msg.bot{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:#e8e8f5;align-self:flex-start;border-bottom-left-radius:3px}
 .msg.usr{background:linear-gradient(90deg,#ff2a5f,#9d4edd);color:#fff;align-self:flex-end;border-bottom-right-radius:3px}
 .chat-chips{padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
-.chip{background:rgba(255,42,95,.15);border:1px solid rgba(255,42,95,.35);color:#ff85a2;font-size:.76rem;padding:4px 9px;border-radius:20px;cursor:pointer;transition:.15s}
+.chip{background:rgba(255,42,95,.15);border:1px solid rgba(255,42,95,.35);color:#ff85a2;font-size:.75rem;padding:4px 9px;border-radius:20px;cursor:pointer;transition:.15s}
 .chip:hover{background:#ff2a5f;color:#fff}
 .chat-in{display:flex;border-top:1px solid rgba(255,255,255,.1);background:#0a0a10}
 .chat-in input{flex:1;background:none;border:none;color:#fff;padding:11px 12px;font-size:.86rem;outline:none}
 .chat-in button{background:#ff2a5f;border:none;color:#fff;padding:0 15px;font-weight:700;cursor:pointer}
+.chat-in button:disabled{opacity:.5;cursor:not-allowed}
 
 @media(max-width:650px){
   h1{font-size:2rem}
@@ -215,25 +214,24 @@ iletisim@radyoakin.studio
 
 <footer>© 2026 Radyo Akın Studio — Prod. Radyo Akın</footer>
 
-<!-- Radyo Akın Stüdyo Asistanı -->
-<button class="chat-fab" id="chatFab" onclick="chatToggle()">🎙️ Stüdyo Asistanı</button>
+<!-- Yapay Zeka Stüdyo Asistanı -->
+<button class="chat-fab" id="chatFab" onclick="chatToggle()">✨ AI Stüdyo Asistanı</button>
 <div class="chat-box" id="chatBox">
   <div class="chat-head">
-    <strong>🎛️ Radyo Akın Asistanı</strong>
+    <strong>✨ Radyo Akın AI Asistanı</strong>
     <button class="chat-close" onclick="chatToggle()" aria-label="Kapat">✕</button>
   </div>
   <div class="chat-msgs" id="chatMsgs">
-    <div class="msg bot">Selam! Radyo Akın Studio'ya hoş geldin. Remiksler, ritim/melodi stüdyosu veya istek parça için aşağıdan seçebilir ya da mesaj yazabilirsin.</div>
+    <div class="msg bot">Selam! Ben Radyo Akın Studio yapay zeka asistanıyım. Müzik prodüksiyonu, makamlar, remiks fikirleri veya stüdyo hakkında bana istediğini sorabilirsin!</div>
   </div>
   <div class="chat-chips">
-    <button class="chip" onclick="hizliSor('Popüler remiksler neler?')">🔥 Popüler Remiksler</button>
-    <button class="chip" onclick="hizliSor('Stüdyo nasıl kullanılır?')">🎹 Nasıl Çalınır?</button>
-    <button class="chip" onclick="hizliSor('İstek parça göndermek istiyorum')">🎵 İstek Parça</button>
-    <button class="chip" onclick="hizliSor('İletişim bilgileri')">✉ İletişim</button>
+    <button class="chip" onclick="hizliSor('Arabesk remiks için hangi BPM ve makam önerirsin?')">🎵 Remiks Önerisi</button>
+    <button class="chip" onclick="hizliSor('Hicaz ve Kürdi makamı arasındaki fark nedir?')">🌙 Makam Bilgisi</button>
+    <button class="chip" onclick="hizliSor('Radyo Akın Studio neler yapıyor?')">🎛️ Stüdyo Hakkında</button>
   </div>
   <div class="chat-in">
-    <input type="text" id="chatInput" placeholder="Bir şey yazın..." onkeydown="if(event.key==='Enter')mesajGonder()">
-    <button onclick="mesajGonder()">Gönder</button>
+    <input type="text" id="chatInput" placeholder="Yapay zekaya bir şey sor..." onkeydown="if(event.key==='Enter')mesajGonder()">
+    <button id="sendBtn" onclick="mesajGonder()">Gönder</button>
   </div>
 </div>
 
@@ -243,6 +241,8 @@ iletisim@radyoakin.studio
 </div>
 
 <script>
+const AI_WORKER_URL = "https://radyoakin-ai.ejderejder1984.workers.dev";
+
 var a="https://www.",b="youtube",c=".com/";
 var ytUrl=a+b+c+"@radyoakin";
 document.getElementById("kBtn").href=ytUrl;
@@ -264,7 +264,6 @@ el.classList.add("active");
 
 var ctx=new(window.AudioContext||window.webkitAudioContext)();
 
-/* Ritim Pad Ses Motoru */
 function cal(tip,el){
 if(ctx.state==="suspended")ctx.resume();
 var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
@@ -276,7 +275,6 @@ o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.45);
 if(el){el.classList.add("hit");setTimeout(function(){el.classList.remove("hit")},120)}
 }
 
-/* Makam Verileri */
 var makamlar={
   hicaz:[
     {ad:"La",f:220.00},{ad:"Sib",f:233.08},{ad:"Do#",f:277.18},{ad:"Re",f:293.66},
@@ -369,7 +367,6 @@ function notaCal(frekans,ton,el){
   if(el){el.classList.add("hit");setTimeout(function(){el.classList.remove("hit")},140)}
 }
 
-/* Kayıt & Loop Motoru */
 var kayitAktif=false;
 var loopAktif=false;
 var kayitBaslangic=0;
@@ -470,7 +467,6 @@ function kayitTemizle(){
   document.getElementById("recStatus").innerText="🗑️ Kayıt temizlendi. Yeni melodi kaydedebilirsiniz.";
 }
 
-/* Klavye Kontrolleri (Input alanındayken devre dışı) */
 var tusMap={"a":0,"s":1,"d":2,"f":3,"g":4,"h":5,"j":6,"k":7};
 
 document.addEventListener("keydown",function(e){
@@ -484,16 +480,17 @@ else if(k==="4")cal("bass",document.getElementById("p4"));
 else if(tusMap.hasOwnProperty(k))tusBas(tusMap[k]);
 });
 
-/* Radyo Akın Asistanı Mantığı */
+/* Gerçek Yapay Zeka Sohbet Bağlantısı */
 function chatToggle(){
   document.getElementById("chatBox").classList.toggle("open");
 }
 
-function mesajEkle(metin,kim){
+function mesajEkle(metin,kim,id){
   var box=document.getElementById("chatMsgs");
   var div=document.createElement("div");
   div.className="msg "+kim;
-  div.innerHTML=metin;
+  if(id)div.id=id;
+  div.innerText=metin;
   box.appendChild(div);
   box.scrollTop=box.scrollHeight;
 }
@@ -503,29 +500,35 @@ function hizliSor(soru){
   mesajGonder();
 }
 
-function mesajGonder(){
+async function mesajGonder(){
   var inp=document.getElementById("chatInput");
+  var btn=document.getElementById("sendBtn");
   var txt=inp.value.trim();
   if(!txt)return;
+
   mesajEkle(txt,"usr");
   inp.value="";
+  inp.disabled=true;
+  btn.disabled=true;
 
-  var low=txt.toLowerCase();
-  var cevap="";
+  var yukleniyorId="wait_"+Date.now();
+  mesajEkle("Düşünüyor...","bot",yukleniyorId);
 
-  if(low.indexOf("remiks")>-1||low.indexOf("şarkı")>-1||low.indexOf("ferdi")>-1||low.indexOf("dinle")>-1){
-    cevap="Vitrin bölümünde <strong>Ferdi Tayfur - Ana Kaman Ishtagt</strong> ve özel darbuka/bas bootleg çalışmaları yer alıyor. <br><a href='#vitrin' style='color:#ff4d79;font-weight:700'>▶ Oynatıcıya Git</a> | <a href='"+ytUrl+"' target='_blank' style='color:#9d4edd;font-weight:700'>YouTube Kanalı ↗</a>";
-  }else if(low.indexOf("nasıl")>-1||low.indexOf("çal")>-1||low.indexOf("makam")>-1||low.indexOf("ritim")>-1){
-    cevap="Klavyeden <strong>1-2-3-4</strong> tuşlarıyla Ritim Pad'i, <strong>A-S-D-F-G-H-J-K</strong> tuşlarıyla da Melodi Stüdyosu'nu çalabilirsin. Kaydet + Loop ile kendi altyapını döngüye alabilirsin! <br><a href='#melodi' style='color:#ff4d79;font-weight:700'>🎹 Melodi Stüdyosuna İn</a>";
-  }else if(low.indexOf("istek")>-1){
-    cevap="Harika! Remiks yapılmasını istediğin şarkıyı doğrudan stüdyo e-postasına gönderebilir veya YouTube yorumlarına yazabilirsin:<br><a href='mailto:iletisim@radyoakin.studio?subject=Radyo%20Akin%20Studio%20-%20Istek%20Parca' style='color:#ff4d79;font-weight:700'>✉ İstek Parça Maili Gönder</a>";
-  }else if(low.indexOf("iletişim")>-1||low.indexOf("mail")>-1||low.indexOf("iş birliği")>-1){
-    cevap="İş birlikleri ve projeler için resmi adresimiz: <strong>iletisim@radyoakin.studio</strong><br><a href='mailto:iletisim@radyoakin.studio' style='color:#ff4d79;font-weight:700'>✉ Hemen E-posta Yaz</a>";
-  }else{
-    cevap="Mesajını aldım! Şu an otomatik stüdyo rehberi olarak yardımcı oluyorum. Özel mesajın veya remiks isteğin için <a href='mailto:iletisim@radyoakin.studio?subject=Ziyaretci%20Mesaji&body="+encodeURIComponent(txt)+"' style='color:#ff4d79;font-weight:700'>buraya tıklayarak</a> mesajını doğrudan Prod. Radyo Akın'a e-posta olarak iletebilirsin.";
+  try{
+    const res=await fetch(AI_WORKER_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:txt})
+    });
+    const data=await res.json();
+    document.getElementById(yukleniyorId).innerText=data.reply;
+  }catch(e){
+    document.getElementById(yukleniyorId).innerText="Bağlantı hatası oluştu. Lütfen tekrar dene.";
+  }finally{
+    inp.disabled=false;
+    btn.disabled=false;
+    inp.focus();
   }
-
-  setTimeout(function(){mesajEkle(cevap,"bot")},280);
 }
 </script>
 </body>
