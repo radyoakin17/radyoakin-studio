@@ -4,12 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Radyo Akın Studio | Prod. Radyo Akın</title>
+<meta name="description" content="Prod. Radyo Akın - Özgün bootleg remiksler, yüksek enerjili darbuka & bas düzenlemeleri ve dijital müzik prodüksiyon çalışmaları.">
+<meta name="theme-color" content="#07070b">
+
+<!-- Sosyal Medya Paylaşım (Open Graph) Etiketleri -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://radyoakin.studio/">
+<meta property="og:title" content="Radyo Akın Studio | Prod. Radyo Akın">
+<meta property="og:description" content="Özgün bootleg remiksler, yüksek enerjili darbuka & bas düzenlemeleri ve interaktif stüdyo ritim pad'i.">
+<!-- İleride GitHub depona 'kapak.jpg' adında bir görsel yüklersen aşağıdaki satırın başındaki ve sonundaki yorum işaretlerini kaldırabilirsin -->
+<!-- <meta property="og:image" content="https://radyoakin.studio/kapak.jpg"> -->
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;scroll-behavior:smooth}
 body{background:#07070b;background-image:radial-gradient(circle at 20% 15%,rgba(123,44,191,.2),transparent 45%),radial-gradient(circle at 80% 75%,rgba(255,42,95,.16),transparent 45%);color:#fff;line-height:1.6;padding-bottom:75px}
-nav{position:sticky;top:0;z-index:100;background:rgba(7,7,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+nav{position:sticky;top:0;z-index:100;background:rgba(7,7,11,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:800;font-size:1.2rem;color:#fff;text-decoration:none}.logo span{color:#ff2a5f}
-.nav-links{display:flex;gap:18px}.nav-links a{color:#b8b8cc;text-decoration:none;font-size:.95rem}.nav-links a:hover{color:#ff2a5f}
+.nav-links{display:flex;gap:18px;align-items:center}.nav-links a{color:#b8b8cc;text-decoration:none;font-size:.95rem;transition:.2s}.nav-links a:hover{color:#ff2a5f}
+.mbtn{display:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:1.3rem;padding:4px 11px;border-radius:8px;cursor:pointer}
 .hero{max-width:960px;margin:0 auto;padding:55px 20px 35px;text-align:center}
 .badge{display:inline-block;background:linear-gradient(90deg,#ff2a5f,#7b2cbf);padding:5px 16px;border-radius:50px;font-size:.8rem;font-weight:700;margin-bottom:16px}
 h1{font-size:2.6rem;font-weight:800;margin-bottom:12px}.hero p{color:#a8a8be;max-width:620px;margin:0 auto 24px}
@@ -19,7 +31,7 @@ h1{font-size:2.6rem;font-weight:800;margin-bottom:12px}.hero p{color:#a8a8be;max
 @keyframes b{0%,100%{height:10px}50%{height:32px}}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .btn{text-decoration:none;color:#fff;padding:12px 24px;border-radius:12px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;transition:.2s}
-.btn-p{background:#ff0033}.btn-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}.btn:hover{transform:translateY(-2px)}
+.btn-p{background:#ff0033}.btn-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}.btn:hover{transform:translateY(-2px);border-color:#ff2a5f}
 section{max-width:960px;margin:0 auto;padding:40px 20px}
 .stitle{font-size:1.7rem;margin-bottom:8px;text-align:center}.sdesc{color:#9898b0;text-align:center;margin-bottom:24px}
 .box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:18px}
@@ -33,17 +45,31 @@ section{max-width:960px;margin:0 auto;padding:40px 20px}
 .pad span{display:block;font-size:.75rem;color:#ff4d79;margin-top:4px}.pad:active,.pad.hit{transform:scale(.95);border-color:#ff2a5f;background:#261224}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:22px}.card h3{color:#ff4d79;margin-bottom:8px}.card p{color:#a5a5bc;font-size:.92rem}
+.socials{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.socials svg{width:19px;height:19px;fill:currentColor}
 .sbar{position:fixed;bottom:0;left:0;width:100%;background:rgba(12,12,18,.96);border-top:1px solid rgba(255,42,95,.35);padding:11px 5%;display:flex;justify-content:space-between;align-items:center;z-index:99;font-size:.88rem}
 .dot{display:inline-block;width:9px;height:9px;background:#ff2a5f;border-radius:50%;margin-right:7px}
 footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
-@media(max-width:600px){h1{font-size:2rem}.nav-links{display:none}}
+@media(max-width:650px){
+  h1{font-size:2rem}
+  .mbtn{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(10,10,16,.98);border-bottom:1px solid rgba(255,42,95,.3);flex-direction:column;padding:16px 5%;gap:14px}
+  .nav-links.open{display:flex}
+}
 </style>
 </head>
 <body>
 <nav>
 <a href="#" class="logo">RADYO AKIN <span>STUDIO</span></a>
-<div class="nav-links"><a href="#vitrin">Remiksler</a><a href="#pad">Ritim Pad</a><a href="#studyo">Stüdyo</a><a href="#iletisim">İletişim</a></div>
+<button class="mbtn" id="mBtn" aria-label="Menü">☰</button>
+<div class="nav-links" id="nLinks">
+<a href="#vitrin">Remiksler</a>
+<a href="#pad">Ritim Pad</a>
+<a href="#studyo">Stüdyo</a>
+<a href="#iletisim">İletişim</a>
+</div>
 </nav>
+
 <div class="hero">
 <span class="badge">PROD. RADYO AKIN</span>
 <h1>SESİN VE RİTMİN MERKEZİ</h1>
@@ -55,6 +81,7 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
 <a id="kBtn" href="#" target="_blank" class="btn btn-s">YouTube Kanalı ↗</a>
 </div>
 </div>
+
 <section id="vitrin">
 <h2 class="stitle">Remiks &amp; Prodüksiyon Vitrini</h2>
 <p class="sdesc">Parçalardan birini seçerek siteden ayrılmadan doğrudan oynatın.</p>
@@ -67,6 +94,7 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
 </div>
 </div>
 </section>
+
 <section id="pad">
 <h2 class="stitle">İnteraktif Stüdyo Ritim Pad'i</h2>
 <p class="sdesc">Tıklayarak veya klavyeden 1-2-3-4 tuşlarına basarak ritim çalın!</p>
@@ -79,6 +107,7 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
 </div>
 </div>
 </section>
+
 <section id="studyo">
 <h2 class="stitle">Stüdyo &amp; Uzmanlık Alanları</h2>
 <div class="grid">
@@ -86,25 +115,49 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
 <div class="card"><h3>🎛️ Ses Tasarımı &amp; Mastering</h3><p>Farklı ses sistemlerinde net ve dengeli duyum sağlayan özel miksaj işlemleri.</p></div>
 </div>
 </section>
+
 <section id="iletisim" style="text-align:center">
-<h2 class="stitle">İletişim &amp; İş Birliği</h2>
-<a href="mailto:iletisim@radyoakin.studio" class="btn btn-s">✉ iletisim@radyoakin.studio</a>
+<h2 class="stitle">İletişim &amp; Sosyal Medya</h2>
+<p class="sdesc">İş birlikleri, özel projeler ve yeni remiksler için bağlantıda kalın.</p>
+<div class="socials">
+<a id="ytSocial" href="#" target="_blank" class="btn btn-p">
+<svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+YouTube
+</a>
+<a href="mailto:iletisim@radyoakin.studio" class="btn btn-s">
+<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg>
+iletisim@radyoakin.studio
+</a>
+</div>
 </section>
+
 <footer>© 2026 Radyo Akın Studio — Prod. Radyo Akın</footer>
+
 <div class="sbar">
 <div><span class="dot"></span>Seçili: <strong id="ad" style="color:#ff4d79">Ferdi Tayfur - Ana Kaman Ishtagt</strong></div>
 <a href="#vitrin" style="color:#ff4d79;text-decoration:none;font-weight:700">▲ Oynatıcıya Dön</a>
 </div>
+
 <script>
 var a="https://www.",b="youtube",c=".com/";
-document.getElementById("kBtn").href=a+b+c+"@radyoakin";
+var ytUrl=a+b+c+"@radyoakin";
+document.getElementById("kBtn").href=ytUrl;
+document.getElementById("ytSocial").href=ytUrl;
 document.getElementById("vBox").src=a+b+c+"embed/qKsyYmG8174";
+
+var mBtn=document.getElementById("mBtn"),nLinks=document.getElementById("nLinks");
+mBtn.addEventListener("click",function(){nLinks.classList.toggle("open")});
+nLinks.querySelectorAll("a").forEach(function(link){
+  link.addEventListener("click",function(){nLinks.classList.remove("open")});
+});
+
 function sec(k,t,el){
 document.getElementById("vBox").src=a+b+c+"embed/"+k+"?autoplay=1";
 document.getElementById("ad").innerText=t;
 document.querySelectorAll(".tbtn").forEach(function(x){x.classList.remove("active")});
 el.classList.add("active");
 }
+
 var ctx=new(window.AudioContext||window.webkitAudioContext)();
 function cal(tip,el){
 if(ctx.state==="suspended")ctx.resume();
@@ -116,6 +169,7 @@ else{o.type="sine";o.frequency.setValueAtTime(85,t);o.frequency.exponentialRampT
 o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.45);
 if(el){el.classList.add("hit");setTimeout(function(){el.classList.remove("hit")},120)}
 }
+
 document.addEventListener("keydown",function(e){
 if(e.key==="1")cal("dum",document.getElementById("p1"));
 if(e.key==="2")cal("tek",document.getElementById("p2"));
@@ -125,4 +179,3 @@ if(e.key==="4")cal("bass",document.getElementById("p4"));
 </script>
 </body>
 </html>
-
