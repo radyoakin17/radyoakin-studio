@@ -59,6 +59,45 @@ section{max-width:960px;margin:0 auto;padding:40px 20px}
 .key span{display:block;font-size:.72rem;color:#9d4edd;margin-top:6px}
 .key:active,.key.hit{transform:translateY(3px);border-color:#ff2a5f;border-bottom-color:#ff2a5f;background:#2a1228;box-shadow:0 0 16px rgba(157,78,221,.45)}
 
+/* Canlı Stüdyo Sohbet & Tepki Sistemi */
+.live-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.live-badge{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:700;color:#55efc4;background:rgba(0,184,148,.12);border:1px solid rgba(0,184,148,.3);padding:5px 12px;border-radius:20px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#00b894;animation:pulse 1.5s infinite}
+.react-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.r-emoji{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;padding:7px 14px;border-radius:30px;font-size:.9rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s;user-select:none}
+.r-emoji:hover{background:rgba(255,42,95,.25);border-color:#ff2a5f;transform:translateY(-2px)}
+.r-emoji:active{transform:scale(.92)}
+.r-emoji span{font-size:.8rem;color:#ff85a2}
+.mod-btn{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#8c8ca6;padding:6px 11px;border-radius:10px;font-size:.78rem;cursor:pointer;transition:.2s}
+.mod-btn.active{background:rgba(255,0,51,.2);border-color:#ff2a5f;color:#ff85a2}
+
+.live-feed{height:290px;overflow-y:auto;background:rgba(10,10,16,.65);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.l-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);padding:9px 13px;border-radius:11px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:.9rem;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.l-meta{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.l-nick{font-weight:700;color:#ff4d79;font-size:.84rem}
+.l-time{font-size:.72rem;color:#6c6c85}
+.l-text{color:#e6e6f2;word-break:break-word;line-height:1.4}
+.del-msg{background:rgba(255,0,51,.2);border:1px solid rgba(255,42,95,.45);color:#ff85a2;font-size:.75rem;padding:3px 8px;border-radius:6px;cursor:pointer;flex-shrink:0}
+.del-msg:hover{background:#ff0033;color:#fff}
+
+.live-form{display:flex;gap:8px;flex-wrap:wrap}
+.live-nick{width:155px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;padding:11px 13px;border-radius:11px;font-size:.88rem;outline:none}
+.live-nick:focus,.live-txt:focus{border-color:#ff2a5f}
+.live-txt{flex:1;min-width:190px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;padding:11px 13px;border-radius:11px;font-size:.88rem;outline:none}
+.live-send{background:linear-gradient(90deg,#ff2a5f,#7b2cbf);border:none;color:#fff;padding:11px 20px;border-radius:11px;font-weight:700;cursor:pointer;transition:.2s}
+.live-send:hover{opacity:.92;transform:translateY(-1px)}
+.live-note{font-size:.76rem;color:#7d7d96;margin-top:8px;text-align:right}
+
+/* Ekranda Uçuşan Tepkiler */
+.float-layer{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.floater{position:fixed;bottom:75px;font-size:2rem;animation:flyUp 2.4s cubic-bezier(.22,.61,.36,1) forwards;filter:drop-shadow(0 4px 12px rgba(255,42,95,.45))}
+@keyframes flyUp{
+  0%{transform:translateY(0) scale(.6);opacity:0}
+  15%{opacity:1;transform:translateY(-40px) scale(1.15)}
+  100%{transform:translateY(-78vh) scale(1.35) rotate(12deg);opacity:0}
+}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:22px}.card h3{color:#ff4d79;margin-bottom:8px}.card p{color:#a5a5bc;font-size:.92rem}
 .socials{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
@@ -93,10 +132,13 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
   .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(10,10,16,.98);border-bottom:1px solid rgba(255,42,95,.3);flex-direction:column;padding:16px 5%;gap:14px}
   .nav-links.open{display:flex}
   .keys{grid-template-columns:repeat(4,1fr)}
+  .live-nick{width:100%}
 }
 </style>
 </head>
 <body>
+<div class="float-layer" id="floatLayer"></div>
+
 <nav>
 <a href="#" class="logo">RADYO AKIN <span>STUDIO</span></a>
 <button class="mbtn" id="mBtn" aria-label="Menü">☰</button>
@@ -104,6 +146,7 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
 <a href="#vitrin">Remiksler</a>
 <a href="#pad">Ritim Pad</a>
 <a href="#melodi">Melodi Stüdyosu</a>
+<a href="#sohbet">Canlı Sohbet</a>
 <a href="#studyo">Stüdyo</a>
 <a href="#iletisim">İletişim</a>
 </div>
@@ -118,6 +161,7 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
 <a href="#vitrin" class="btn btn-p">▶ Remiksleri Dinle</a>
 <a href="#pad" class="btn btn-s">🥁 Ritim Pad</a>
 <a href="#melodi" class="btn btn-s">🎹 Melodi Stüdyosu</a>
+<a href="#sohbet" class="btn btn-s">💬 Canlı Sohbet</a>
 <a id="kBtn" href="#" target="_blank" class="btn btn-s">YouTube ↗</a>
 </div>
 </div>
@@ -189,6 +233,34 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
 </div>
 </section>
 
+<!-- Canlı Stüdyo Sohbeti & Tepki Alanı -->
+<section id="sohbet">
+<h2 class="stitle">Canlı Stüdyo Sohbeti &amp; Tepkiler</h2>
+<p class="sdesc">Yayındaki diğer dinleyicilerle anlık sohbet edin ve ekrana canlı tepki gönderin!</p>
+<div class="box">
+  <div class="live-top">
+    <span class="live-badge"><span class="live-dot"></span>CANLI STÜDYO ODASI</span>
+    <div class="react-bar">
+      <button class="r-emoji" onclick="tepkiGonder('fire')">🔥 <span id="cnt-fire">0</span></button>
+      <button class="r-emoji" onclick="tepkiGonder('drum')">🥁 <span id="cnt-drum">0</span></button>
+      <button class="r-emoji" onclick="tepkiGonder('heart')">❤️ <span id="cnt-heart">0</span></button>
+      <button class="mod-btn" id="modBtn" onclick="adminModToggle()">🔒 Yönetici</button>
+    </div>
+  </div>
+
+  <div class="live-feed" id="liveFeed">
+    <div style="text-align:center;color:#7d7d96;padding:30px 0">Canlı sohbet bağlantısı kuruluyor...</div>
+  </div>
+
+  <div class="live-form">
+    <input type="text" id="liveNick" class="live-nick" maxlength="20" placeholder="Takma adın (Nick)...">
+    <input type="text" id="liveText" class="live-txt" maxlength="160" placeholder="Stüdyoya mesaj yaz..." onkeydown="if(event.key==='Enter')canliMesajGonder()">
+    <button class="live-send" id="liveSendBtn" onclick="canliMesajGonder()">Gönder</button>
+  </div>
+  <div class="live-note" id="liveStatus">Saygılı ve keyifli sohbetler dileriz. (Maks. 160 karakter)</div>
+</div>
+</section>
+
 <section id="studyo">
 <h2 class="stitle">Stüdyo &amp; Uzmanlık Alanları</h2>
 <div class="grid">
@@ -242,6 +314,8 @@ iletisim@radyoakin.studio
 
 <script>
 const AI_WORKER_URL = "https://radyoakin-ai.ejderejder1984.workers.dev";
+const FIREBASE_DB_URL = "https://radyoakin-sohbet-default-rtdb.europe-west1.firebasedatabase.app";
+const ADMIN_PASS = "akin2026"; // Yönetici mesaj silme şifren
 
 var a="https://www.",b="youtube",c=".com/";
 var ytUrl=a+b+c+"@radyoakin";
@@ -251,8 +325,23 @@ document.getElementById("vBox").src=a+b+c+"embed/qKsyYmG8174";
 
 var mBtn=document.getElementById("mBtn"),nLinks=document.getElementById("nLinks");
 mBtn.addEventListener("click",function(){nLinks.classList.toggle("open")});
-nLinks.querySelectorAll("a").forEach(function(link){
-  link.addEventListener("click",function(){nLinks.classList.remove("open")});
+
+// Adres çubuğuna #pad gibi uzantı eklemeden yumuşak kaydırma
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
+  anchor.addEventListener("click",function(e){
+    var targetId=this.getAttribute("href");
+    if(targetId==="#"){
+      e.preventDefault();
+      window.scrollTo({top:0,behavior:"smooth"});
+      return;
+    }
+    var targetEl=document.querySelector(targetId);
+    if(targetEl){
+      e.preventDefault();
+      nLinks.classList.remove("open");
+      targetEl.scrollIntoView({behavior:"smooth"});
+    }
+  });
 });
 
 function sec(k,t,el){
@@ -480,7 +569,218 @@ else if(k==="4")cal("bass",document.getElementById("p4"));
 else if(tusMap.hasOwnProperty(k))tusBas(tusMap[k]);
 });
 
-/* Gerçek Yapay Zeka Sohbet Bağlantısı */
+/* ==========================================
+   CANLI SOHBET & TEPKİ SİSTEMİ (FIREBASE)
+   ========================================== */
+var isAdmin = false;
+var sonMesajZamani = 0;
+var sonMesajKeys = "";
+var bilinenTepkiler = {fire:null, drum:null, heart:null};
+var yasakliKelimeler = ["amk","aq","orospu","piç","sik","yarrak","göt","kahpe","ibne","şerefsiz"];
+
+// Kayıtlı nick varsa getir
+var savedNick = localStorage.getItem("ra_nick");
+if(savedNick) document.getElementById("liveNick").value = savedNick;
+
+function temizleMetin(str){
+  var out = str;
+  yasakliKelimeler.forEach(function(k){
+    var reg = new RegExp(k,"gi");
+    out = out.replace(reg,"***");
+  });
+  return out;
+}
+
+function adminModToggle(){
+  if(isAdmin){
+    isAdmin = false;
+    document.getElementById("modBtn").classList.remove("active");
+    document.getElementById("modBtn").innerText = "🔒 Yönetici";
+    sonMesajKeys = "";
+    canliVerileriCek();
+    return;
+  }
+  var sifre = prompt("Yönetici moderasyon şifresini girin:");
+  if(sifre === ADMIN_PASS){
+    isAdmin = true;
+    document.getElementById("modBtn").classList.add("active");
+    document.getElementById("modBtn").innerText = "🔓 Yönetici Aktif";
+    sonMesajKeys = "";
+    canliVerileriCek();
+  }else if(sifre !== null){
+    alert("Hatalı şifre!");
+  }
+}
+
+function emojiUcur(emoji){
+  var layer = document.getElementById("floatLayer");
+  var el = document.createElement("div");
+  el.className = "floater";
+  el.innerText = emoji;
+  el.style.left = (15 + Math.random()*70) + "vw";
+  layer.appendChild(el);
+  setTimeout(function(){el.remove()},2400);
+}
+
+async function tepkiGonder(tip){
+  var map = {fire:"🔥", drum:"🥁", heart:"❤️"};
+  emojiUcur(map[tip]);
+  try{
+    var res = await fetch(FIREBASE_DB_URL + "/reactions/" + tip + ".json");
+    var mevcut = (await res.json()) || 0;
+    var yeni = mevcut + 1;
+    bilinenTepkiler[tip] = yeni;
+    document.getElementById("cnt-"+tip).innerText = yeni;
+    await fetch(FIREBASE_DB_URL + "/reactions/" + tip + ".json", {
+      method:"PUT",
+      body:JSON.stringify(yeni)
+    });
+  }catch(e){}
+}
+
+async function canliMesajGonder(){
+  var nickInp = document.getElementById("liveNick");
+  var txtInp = document.getElementById("liveText");
+  var status = document.getElementById("liveStatus");
+  var nick = nickInp.value.trim();
+  var text = txtInp.value.trim();
+
+  if(!nick){
+    status.innerText = "⚠️ Lütfen önce bir takma ad (Nick) yazın.";
+    nickInp.focus();
+    return;
+  }
+  if(!text) return;
+
+  var simdi = Date.now();
+  if(simdi - sonMesajZamani < 3000){
+    status.innerText = "⏳ Çok hızlı yazıyorsunuz, 3 saniye bekleyin.";
+    return;
+  }
+
+  localStorage.setItem("ra_nick", nick);
+  sonMesajZamani = simdi;
+  txtInp.value = "";
+  status.innerText = "Gönderiliyor...";
+
+  var saat = new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  var payload = {
+    nick: temizleMetin(nick).slice(0,20),
+    text: temizleMetin(text).slice(0,160),
+    time: saat
+  };
+
+  try{
+    var res = await fetch(FIREBASE_DB_URL + "/messages.json", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payload)
+    });
+    if(res.ok){
+      status.innerText = "✅ Mesaj gönderildi.";
+      canliVerileriCek();
+    }else{
+      status.innerText = "⚠️ Firebase Rules izni henüz yayınlanmamış olabilir.";
+    }
+  }catch(e){
+    status.innerText = "⚠️ Bağlantı hatası oluştu.";
+  }
+}
+
+async function mesajSil(id){
+  if(!isAdmin) return;
+  try{
+    await fetch(FIREBASE_DB_URL + "/messages/" + id + ".json", {method:"DELETE"});
+    sonMesajKeys = "";
+    canliVerileriCek();
+  }catch(e){}
+}
+
+async function canliVerileriCek(){
+  try{
+    // Mesajları çek (son 40 mesaj)
+    var mRes = await fetch(FIREBASE_DB_URL + '/messages.json?orderBy="$key"&limitToLast=40');
+    if(mRes.ok){
+      var mData = await mRes.json();
+      var feed = document.getElementById("liveFeed");
+      if(!mData){
+        if(sonMesajKeys !== "EMPTY"){
+          sonMesajKeys = "EMPTY";
+          feed.innerHTML = '<div style="text-align:center;color:#7d7d96;padding:30px 0">Henüz mesaj yok. İlk selamı sen ver! 🎙️</div>';
+        }
+      }else{
+        var keys = Object.keys(mData);
+        var keyHash = keys.join(",") + "_" + isAdmin;
+        if(keyHash !== sonMesajKeys){
+          sonMesajKeys = keyHash;
+          var alttaMi = (feed.scrollHeight - feed.scrollTop - feed.clientHeight) < 80;
+          feed.innerHTML = "";
+          keys.forEach(function(k){
+            var m = mData[k];
+            if(!m || !m.text) return;
+            var item = document.createElement("div");
+            item.className = "l-item";
+
+            var left = document.createElement("div");
+            var meta = document.createElement("div");
+            meta.className = "l-meta";
+
+            var nSpan = document.createElement("span");
+            nSpan.className = "l-nick";
+            nSpan.innerText = m.nick || "Misafir";
+
+            var tSpan = document.createElement("span");
+            tSpan.className = "l-time";
+            tSpan.innerText = m.time || "";
+
+            var body = document.createElement("div");
+            body.className = "l-text";
+            body.innerText = m.text;
+
+            meta.appendChild(nSpan);
+            meta.appendChild(tSpan);
+            left.appendChild(meta);
+            left.appendChild(body);
+            item.appendChild(left);
+
+            if(isAdmin){
+              var del = document.createElement("button");
+              del.className = "del-msg";
+              del.innerText = "🗑️ Sil";
+              del.onclick = function(){mesajSil(k)};
+              item.appendChild(del);
+            }
+            feed.appendChild(item);
+          });
+          if(alttaMi || keys.length <= 6) feed.scrollTop = feed.scrollHeight;
+        }
+      }
+    }
+
+    // Tepkileri çek ve başkası bastıysa ekranda uçur
+    var rRes = await fetch(FIREBASE_DB_URL + "/reactions.json");
+    if(rRes.ok){
+      var rData = (await rRes.json()) || {};
+      var emojiMap = {fire:"🔥", drum:"🥁", heart:"❤️"};
+      ["fire","drum","heart"].forEach(function(tip){
+        var val = rData[tip] || 0;
+        document.getElementById("cnt-"+tip).innerText = val;
+        if(bilinenTepkiler[tip] !== null && val > bilinenTepkiler[tip]){
+          emojiUcur(emojiMap[tip]);
+        }
+        bilinenTepkiler[tip] = val;
+      });
+    }
+  }catch(e){}
+}
+
+// İlk yükleme ve 2.5 saniyede bir canlı senkronizasyon
+canliVerileriCek();
+setInterval(canliVerileriCek, 2500);
+
+/* ==========================================
+   YAPAY ZEKA SOHBET BAĞLANTISI
+   ========================================== */
 function chatToggle(){
   document.getElementById("chatBox").classList.toggle("open");
 }
