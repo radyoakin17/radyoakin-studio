@@ -11,9 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://radyoakin.studio/">
 <meta property="og:title" content="Radyo Akın Studio | Prod. Radyo Akın">
-<meta property="og:description" content="Özgün bootleg remiksler, yüksek enerjili darbuka & bas düzenlemeleri ve interaktif stüdyo ritim pad'i.">
-<!-- İleride GitHub depona 'kapak.jpg' adında bir görsel yüklersen aşağıdaki satırın başındaki ve sonundaki yorum işaretlerini kaldırabilirsin -->
-<!-- <meta property="og:image" content="https://radyoakin.studio/kapak.jpg"> -->
+<meta property="og:description" content="Özgün bootleg remiksler, yüksek enerjili darbuka & bas düzenlemeleri ve interaktif stüdyo ritim & melodi pad'i.">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;scroll-behavior:smooth}
@@ -41,8 +39,19 @@ section{max-width:960px;margin:0 auto;padding:40px 20px}
 .tbtn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#e0e0f0;padding:12px;border-radius:10px;text-align:left;font-weight:600;cursor:pointer}
 .tbtn.active,.tbtn:hover{background:rgba(255,42,95,.25);border-color:#ff2a5f;color:#fff}
 .pads{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.pad{background:#141420;border:2px solid rgba(255,255,255,.12);border-radius:14px;padding:22px 12px;text-align:center;font-weight:700;cursor:pointer;user-select:none}
-.pad span{display:block;font-size:.75rem;color:#ff4d79;margin-top:4px}.pad:active,.pad.hit{transform:scale(.95);border-color:#ff2a5f;background:#261224}
+.pad{background:#141420;border:2px solid rgba(255,255,255,.12);border-radius:14px;padding:22px 12px;text-align:center;font-weight:700;cursor:pointer;user-select:none;transition:.1s}
+.pad span{display:block;font-size:.75rem;color:#ff4d79;margin-top:4px}.pad:active,.pad.hit{transform:scale(.95);border-color:#ff2a5f;background:#261224;box-shadow:0 0 15px rgba(255,42,95,.35)}
+
+/* Melodi & Enstrüman Stüdyosu Stilleri */
+.inst-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.ibtn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#d0d0e5;padding:9px 16px;border-radius:10px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s}
+.ibtn.active,.ibtn:hover{background:linear-gradient(90deg,rgba(255,42,95,.3),rgba(123,44,191,.35));border-color:#ff2a5f;color:#fff}
+.keys{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.key{background:linear-gradient(180deg,#1a1a28,#101018);border:1px solid rgba(255,255,255,.15);border-bottom:4px solid #7b2cbf;border-radius:12px;padding:26px 6px 14px;text-align:center;font-weight:700;cursor:pointer;user-select:none;transition:.08s}
+.key strong{display:block;font-size:1rem;color:#fff}
+.key span{display:block;font-size:.72rem;color:#9d4edd;margin-top:6px}
+.key:active,.key.hit{transform:translateY(3px);border-color:#ff2a5f;border-bottom-color:#ff2a5f;background:#2a1228;box-shadow:0 0 16px rgba(157,78,221,.45)}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:22px}.card h3{color:#ff4d79;margin-bottom:8px}.card p{color:#a5a5bc;font-size:.92rem}
 .socials{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
@@ -55,6 +64,7 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
   .mbtn{display:block}
   .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(10,10,16,.98);border-bottom:1px solid rgba(255,42,95,.3);flex-direction:column;padding:16px 5%;gap:14px}
   .nav-links.open{display:flex}
+  .keys{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
@@ -65,6 +75,7 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
 <div class="nav-links" id="nLinks">
 <a href="#vitrin">Remiksler</a>
 <a href="#pad">Ritim Pad</a>
+<a href="#melodi">Melodi Stüdyosu</a>
 <a href="#studyo">Stüdyo</a>
 <a href="#iletisim">İletişim</a>
 </div>
@@ -77,8 +88,9 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
 <div class="eq"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
 <div class="cta">
 <a href="#vitrin" class="btn btn-p">▶ Remiksleri Dinle</a>
-<a href="#pad" class="btn btn-s">🥁 Ritim Pad'i Dene</a>
-<a id="kBtn" href="#" target="_blank" class="btn btn-s">YouTube Kanalı ↗</a>
+<a href="#pad" class="btn btn-s">🥁 Ritim Pad</a>
+<a href="#melodi" class="btn btn-s">🎹 Melodi Stüdyosu</a>
+<a id="kBtn" href="#" target="_blank" class="btn btn-s">YouTube ↗</a>
 </div>
 </div>
 
@@ -104,6 +116,29 @@ footer{text-align:center;padding:30px 20px;color:#6c6c80;font-size:.88rem}
 <div class="pad" id="p2" onclick="cal('tek',this)">⚡ TEK (Darbuka)<span>Tuş: 2</span></div>
 <div class="pad" id="p3" onclick="cal('tef',this)">✨ TEF (Zil)<span>Tuş: 3</span></div>
 <div class="pad" id="p4" onclick="cal('bass',this)">🔊 SUB BASS<span>Tuş: 4</span></div>
+</div>
+</div>
+</section>
+
+<section id="melodi">
+<h2 class="stitle">Melodi &amp; Enstrüman Stüdyosu</h2>
+<p class="sdesc">Çalgı tonunu seçin, notalara tıklayarak veya klavyede A-S-D-F-G-H-J-K tuşlarıyla kendi melodilerinizi oluşturun!</p>
+<div class="box">
+<div class="inst-bar">
+<button class="ibtn active" onclick="tonSec('string',this)">🎻 Oriental Yaylı</button>
+<button class="ibtn" onclick="tonSec('synth',this)">🎹 Neon Synth</button>
+<button class="ibtn" onclick="tonSec('baglama',this)">🎸 Elektro Bağlama</button>
+<button class="ibtn" onclick="tonSec('basslead',this)">🔊 Deep Bass Synth</button>
+</div>
+<div class="keys">
+<div class="key" id="k0" onclick="notaCal(220.00,this)"><strong>La</strong><span>Tuş: A</span></div>
+<div class="key" id="k1" onclick="notaCal(233.08,this)"><strong>Sib</strong><span>Tuş: S</span></div>
+<div class="key" id="k2" onclick="notaCal(277.18,this)"><strong>Do#</strong><span>Tuş: D</span></div>
+<div class="key" id="k3" onclick="notaCal(293.66,this)"><strong>Re</strong><span>Tuş: F</span></div>
+<div class="key" id="k4" onclick="notaCal(329.63,this)"><strong>Mi</strong><span>Tuş: G</span></div>
+<div class="key" id="k5" onclick="notaCal(349.23,this)"><strong>Fa</strong><span>Tuş: H</span></div>
+<div class="key" id="k6" onclick="notaCal(392.00,this)"><strong>Sol</strong><span>Tuş: J</span></div>
+<div class="key" id="k7" onclick="notaCal(440.00,this)"><strong>La+</strong><span>Tuş: K</span></div>
 </div>
 </div>
 </section>
@@ -159,6 +194,8 @@ el.classList.add("active");
 }
 
 var ctx=new(window.AudioContext||window.webkitAudioContext)();
+
+/* Ritim Pad Ses Motoru */
 function cal(tip,el){
 if(ctx.state==="suspended")ctx.resume();
 var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
@@ -170,11 +207,88 @@ o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.45);
 if(el){el.classList.add("hit");setTimeout(function(){el.classList.remove("hit")},120)}
 }
 
+/* Melodi & Enstrüman Ses Motoru */
+var aktifTon="string";
+function tonSec(ton,el){
+aktifTon=ton;
+document.querySelectorAll(".ibtn").forEach(function(x){x.classList.remove("active")});
+el.classList.add("active");
+}
+
+function notaCal(frekans,el){
+if(ctx.state==="suspended")ctx.resume();
+var t=ctx.currentTime;
+var o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+var sure=0.6;
+
+if(aktifTon==="string"){
+  o.type="sawtooth";
+  o.frequency.setValueAtTime(frekans,t);
+  // Hafif oryantal vibrato efekti
+  var lfo=ctx.createOscillator(),lfoGain=ctx.createGain();
+  lfo.frequency.value=5.5;
+  lfoGain.gain.value=4;
+  lfo.connect(lfoGain);
+  lfoGain.connect(o.frequency);
+  lfo.start(t);
+  lfo.stop(t+0.8);
+  f.type="lowpass";
+  f.frequency.setValueAtTime(1800,t);
+  g.gain.setValueAtTime(0.01,t);
+  g.gain.linearRampToValueAtTime(0.35,t+0.08);
+  g.gain.exponentialRampToValueAtTime(0.001,t+0.8);
+  sure=0.8;
+}else if(aktifTon==="synth"){
+  o.type="square";
+  o.frequency.setValueAtTime(frekans,t);
+  f.type="lowpass";
+  f.frequency.setValueAtTime(2600,t);
+  f.frequency.exponentialRampToValueAtTime(700,t+0.45);
+  g.gain.setValueAtTime(0.28,t);
+  g.gain.exponentialRampToValueAtTime(0.001,t+0.5);
+  sure=0.5;
+}else if(aktifTon==="baglama"){
+  o.type="sawtooth";
+  o.frequency.setValueAtTime(frekans*2,t);
+  f.type="bandpass";
+  f.frequency.setValueAtTime(1400,t);
+  f.Q.value=2.5;
+  g.gain.setValueAtTime(0.55,t);
+  g.gain.exponentialRampToValueAtTime(0.001,t+0.35);
+  sure=0.35;
+}else{
+  o.type="triangle";
+  o.frequency.setValueAtTime(frekans/2,t);
+  f.type="lowpass";
+  f.frequency.setValueAtTime(600,t);
+  g.gain.setValueAtTime(0.75,t);
+  g.gain.exponentialRampToValueAtTime(0.001,t+0.65);
+  sure=0.65;
+}
+
+o.connect(f);
+f.connect(g);
+g.connect(ctx.destination);
+o.start(t);
+o.stop(t+sure);
+
+if(el){el.classList.add("hit");setTimeout(function(){el.classList.remove("hit")},140)}
+}
+
+/* Klavye Kontrolleri (1-4 Ritim, A-K Melodi) */
+var notaMap={
+  "a":[220.00,"k0"],"s":[233.08,"k1"],"d":[277.18,"k2"],"f":[293.66,"k3"],
+  "g":[329.63,"k4"],"h":[349.23,"k5"],"j":[392.00,"k6"],"k":[440.00,"k7"]
+};
+
 document.addEventListener("keydown",function(e){
-if(e.key==="1")cal("dum",document.getElementById("p1"));
-if(e.key==="2")cal("tek",document.getElementById("p2"));
-if(e.key==="3")cal("tef",document.getElementById("p3"));
-if(e.key==="4")cal("bass",document.getElementById("p4"));
+if(e.repeat)return;
+var k=e.key.toLowerCase();
+if(k==="1")cal("dum",document.getElementById("p1"));
+else if(k==="2")cal("tek",document.getElementById("p2"));
+else if(k==="3")cal("tef",document.getElementById("p3"));
+else if(k==="4")cal("bass",document.getElementById("p4"));
+else if(notaMap[k])notaCal(notaMap[k][0],document.getElementById(notaMap[k][1]));
 });
 </script>
 </body>
